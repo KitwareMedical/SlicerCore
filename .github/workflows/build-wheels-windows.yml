@@ -76,7 +76,7 @@ jobs:
         python set_vtk_version.py ${{ inputs.vtk-tag }}
 
     - name: Build runtime wheel
-      run: python -m pip wheel ./Slicer/SlicerCore --wheel-dir ./wheelhouse --no-build-isolation
+      run: python -m pip wheel ./Slicer/SlicerCore/SlicerCore --wheel-dir ./wheelhouse --no-build-isolation
 
     - name: sccache stats (after Runtime build)
       if: ${{ inputs.use-cache }}
@@ -91,10 +91,10 @@ jobs:
         path: wheelhouse/slicer_core-*.whl
 
     - name: Test runtime wheel
-      run: python -m pytest ./Slicer/SlicerCore --local-wheels=./wheelhouse -m runtime --verbose
+      run: python -m pytest ./Slicer/SlicerCore/SlicerCore --local-wheels=./wheelhouse -m runtime --verbose
 
     - name: Build SDK wheel
-      run: python -m pip wheel ./Slicer/SlicerCoreSDK --wheel-dir ./wheelhouse --no-build-isolation
+      run: python -m pip wheel ./Slicer/SlicerCore/SlicerCoreSDK --wheel-dir ./wheelhouse --no-build-isolation
 
     - name: ccache stats (after SDK build)
       if: ${{ inputs.use-cache }}
@@ -107,7 +107,7 @@ jobs:
         path: wheelhouse/slicer_core_sdk-*.whl
 
     - name: Test SlicerCore SDK
-      run: python -m pytest ./Slicer/SlicerCore --local-wheels=./wheelhouse -m sdk --verbose
+      run: python -m pytest ./Slicer/SlicerCore/SlicerCore --local-wheels=./wheelhouse -m sdk --verbose
 
     - name: Save ccache
       uses: actions/cache/save@v4

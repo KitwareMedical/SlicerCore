@@ -47,7 +47,7 @@ jobs:
         --extra-index-url https://wheels.vtk.org"
       # Global test setup
       CIBW_TEST_REQUIRES: "pytest virtualenv"
-      CIBW_TEST_COMMAND: "python -m pytest {project}/Slicer/SlicerCore --local-wheels=/tmp/test_wheelhouse -m sdk --verbose"
+      CIBW_TEST_COMMAND: "python -m pytest {project}/Slicer/SlicerCore/SlicerCore --local-wheels=/tmp/test_wheelhouse -m sdk --verbose"
       # Do not repair, everything is already put just as needed to make it work
       # SlicerCore uses extensive CMake logic to package everything as needed, do not try this at home!
       CIBW_REPAIR_WHEEL_COMMAND: "
@@ -92,9 +92,9 @@ jobs:
     - name: Build wheel
       uses: pypa/cibuildwheel@v3.3.1
       env:
-        CIBW_TEST_COMMAND_LINUX: "python -m pytest {project}/Slicer/SlicerCore --local-wheels=/tmp/test_wheelhouse -m runtime --verbose"
+        CIBW_TEST_COMMAND_LINUX: "python -m pytest {project}/Slicer/SlicerCore/SlicerCore --local-wheels=/tmp/test_wheelhouse -m runtime --verbose"
       with:
-        package-dir: Slicer/SlicerCore
+        package-dir: Slicer/SlicerCore/SlicerCore
         output-dir: wheelhouse
 
     - name: ccache stats (after Runtime build)
@@ -110,9 +110,9 @@ jobs:
     - name: Build wheel SDK
       uses: pypa/cibuildwheel@v3.3.1
       env:
-        CIBW_TEST_COMMAND_LINUX: "python -m pytest {project}/Slicer/SlicerCore --local-wheels=/tmp/test_wheelhouse -m sdk --verbose"
+        CIBW_TEST_COMMAND_LINUX: "python -m pytest {project}/Slicer/SlicerCore/SlicerCore --local-wheels=/tmp/test_wheelhouse -m sdk --verbose"
       with:
-        package-dir: Slicer/SlicerCoreSDK
+        package-dir: Slicer/SlicerCore/SlicerCoreSDK
         output-dir: wheelhouse
 
     - name: ccache stats (after SDK build)

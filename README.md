@@ -36,17 +36,17 @@ python ./set_vtk_version.py <desired-version>
 
 To build slicer-core wheel:
 ```sh
-python -m pip wheel Slicer/SlicerCore --extra-index-url https://vtk.org/files/wheel-sdks
+python -m pip wheel Slicer/SlicerCore/SlicerCore --extra-index-url https://vtk.org/files/wheel-sdks
 ```
 
 To build slicer-core-sdk wheel:
 ```sh
-python -m pip wheel Slicer/SlicerCoreSDK --extra-index-url https://vtk.org/files/wheel-sdks
+python -m pip wheel Slicer/SlicerCore/SlicerCoreSDK --extra-index-url https://vtk.org/files/wheel-sdks
 ```
 
 To run SlicerCoreSDK tests:
 ```sh
-python -m pytest Slicer/SlicerCore
+python -m pytest Slicer/SlicerCore/SlicerCore
 ```
 
 Note that SlicerCoreSDK tests will by default build SlicerCore and SlicerCoreSDK from scratch, and that takes about an hour even on a decent hardware.
