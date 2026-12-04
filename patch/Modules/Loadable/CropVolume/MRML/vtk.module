@@ -1,8 +1,0 @@
-NAME
-  Slicer::CropVolumeModuleMRML
-LIBRARY_NAME
-  vtkSlicerCropVolumeModuleMRML
-DEPENDS
-  Slicer::MRMLLogic
-DESCRIPTION
-  "vtkSlicerCropVolumeModuleMRML"

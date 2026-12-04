@@ -8,14 +8,35 @@ option(USE_SUPERBUILD "Build dependencies using Slicer superbuild" ON)
 
 list(APPEND CMAKE_MODULE_PATH
   "${CMAKE_CURRENT_SOURCE_DIR}/SlicerCore/CMake"
-  "${CMAKE_CURRENT_SOURCE_DIR}/CMake"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../CMake"
 )
-include(SlicerCoreModuleWrapper)
+
+include(SlicerVTKModuleHeaderWrapper)
+include(SlicerCheckITKModuleEnabled)
+include(SlicerCoreCtkCompilePythonScript)
 
 if(USE_SUPERBUILD)
   include(SlicerCoreSuperbuild)
   return()
 endif()
+
+# Define some variables that are expected to be present when building the modules.
+set(Slicer_USE_PYTHONQT TRUE)
+set(Slicer_MAIN_PROJECT_APPLICATION_NAME "SlicerCore")
+set(Slicer_MAIN_PROJECT_VERSION_MAJOR "${PROJECT_VERSION_MAJOR}")
+set(Slicer_MAIN_PROJECT_VERSION_MINOR "${PROJECT_VERSION_MINOR}")
+set(Slicer_MAIN_PROJECT_VERSION_PATCH "${PROJECT_VERSION_PATCH}")
+set(Slicer_MAIN_PROJECT_REVISION "${PROJECT_VERSION_TWEAK}")
+set(Slicer_INSTALL_SITE_PACKAGES_DIR .)
+set(Slicer_INSTALL_QTLOADABLEMODULES_SITE_PACKAGES_DIR .)
+
+# Make this file available as it may be included.
+# Note that we don't need to install it, it is only included in a few source files, not headers.
+configure_file(
+  ${CMAKE_CURRENT_SOURCE_DIR}/../CMake/vtkSlicerVersionConfigureMinimal.h.in
+  ${CMAKE_CURRENT_BINARY_DIR}/vtkSlicerVersionConfigureMinimal.h
+)
+include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
 if(BUILD_SDK AND (NOT DEFINED SDK_DEPS_DIR OR NOT EXISTS "${SDK_DEPS_DIR}"))
   message(FATAL_ERROR "SDK_DEPS_DIR must be defined to the location of ITK (and its dependencies) and vtkAddon install trees.")
@@ -44,6 +65,9 @@ set(modules
   Slicer::CropVolumeModuleLogic
   Slicer::CropVolumeModuleMRML
   Slicer::DataModuleLogic
+  Slicer::LayerDMModuleLogic
+  Slicer::LayerDMModuleMRML
+  Slicer::LayerDMModuleMRMLDisplayableManager
   Slicer::MarkupsModuleLogic
   Slicer::MarkupsModuleMRML
   Slicer::MarkupsModuleMRMLDisplayableManager
@@ -79,6 +103,7 @@ endif()
 include(VTKSDKPythonWheelHelper)
 
 vtksdk_build_modules(${SKBUILD_PROJECT_NAME}
+  SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/.."
   MODULES ${modules}
   LAYOUT ${layout}
 )
@@ -89,12 +114,12 @@ if(BUILD_SDK)
     PREFIX_PATHS
       "slicer_core_sdk/content/third_party"
     CMAKE_MODULES_INCLUDED
-      "${CMAKE_CURRENT_SOURCE_DIR}/SlicerCore/CMake/SlicerCoreModuleWrapper.cmake"
+      "${CMAKE_CURRENT_SOURCE_DIR}/../CMake/SlicerVTKModuleHeaderWrapper.cmake"
   )
 
   # Install dependencies required to consume SlicerCore as a SDK
   install(
-    DIRECTORY ${SDK_DEPS_DIR}/
+    DIRECTORY "${SDK_DEPS_DIR}/"
     DESTINATION slicer_core_sdk/content/third_party
     USE_SOURCE_PERMISSIONS
   )
@@ -123,17 +148,17 @@ else()
   # These scripts enable users to use slicer in python as-if they were using SlicerPython
   # Example: `import slicer; slicer.vtkMRMLNode()`
   install(FILES
-    ${CMAKE_SOURCE_DIR}/SlicerCore/Python/slicer/__init__.py
-    ${CMAKE_SOURCE_DIR}/SlicerCore/Python/slicer/slicer_core.py
+    "${CMAKE_SOURCE_DIR}/SlicerCore/Python/slicer/__init__.py"
+    "${CMAKE_SOURCE_DIR}/SlicerCore/Python/slicer/slicer_core.py"
     DESTINATION slicer
   )
 
   # Install scripts from classic SlicerPython
   # Everything related to ctk, qt, etc is not supported,
   # so calling some function of util.py will fail at runtime.
-  set(Slicer_PYTHON_SOURCE_DIR ${CMAKE_SOURCE_DIR}/Base/Python)
+  set(Slicer_PYTHON_SOURCE_DIR "${CMAKE_SOURCE_DIR}/../Base/Python")
   install(FILES
-    ${Slicer_PYTHON_SOURCE_DIR}/slicer/util.py
+    "${Slicer_PYTHON_SOURCE_DIR}/slicer/util.py"
     DESTINATION slicer
   )
 endif()
