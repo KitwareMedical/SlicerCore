@@ -1,6 +1,6 @@
 # Baseline Slicer repository, change this when rebasing
-GIT_URL = "https://github.com/Slicer/Slicer.git"
-GIT_REVISION = "9a54dda46fdd0db1438711adb7add9ba85bce331" # 2026/09/25
+GIT_URL = "https://github.com/KitwareMedical/SlicerCore.git"
+GIT_REVISION = "slicer-modules-5.13-6bcc9246c"
 
 # Directories used by the scripts
 SLICER_DIR = "Slicer"

@@ -8,12 +8,12 @@ import sys
 VERSION_PATTERN = r'([1-9][0-9]*!)?(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*))*((a|b|rc)(0|[1-9][0-9]*))?(\.post(0|[1-9][0-9]*))?(\.dev(0|[1-9][0-9]*))?'
 # List of (package name, file) pairs to replace version in
 FILES = [
-    ("vtk", Path(SLICER_DIR) / "SlicerCore" / "pyproject.toml"),
-    ("vtk-sdk", Path(SLICER_DIR) / "SlicerCore" / "pyproject.toml"),
-    ("vtk-sdk", Path(SLICER_DIR) / "SlicerCore" / "tests" / "packages" / "build_module" / "pyproject.toml"),
-    ("vtk-sdk", Path(SLICER_DIR) / "SlicerCore" / "tests" / "packages" / "find_package" / "pyproject.toml"),
-    ("vtk", Path(SLICER_DIR) / "SlicerCoreSDK" / "pyproject.toml"),
-    ("vtk-sdk", Path(SLICER_DIR) / "SlicerCoreSDK" / "pyproject.toml"),
+    ("vtk", Path(SLICER_DIR) / "SlicerCore" / "SlicerCore" / "pyproject.toml"),
+    ("vtk-sdk", Path(SLICER_DIR) / "SlicerCore" / "SlicerCore" / "pyproject.toml"),
+    ("vtk-sdk", Path(SLICER_DIR) / "SlicerCore" / "SlicerCore" / "tests" / "packages" / "build_module" / "pyproject.toml"),
+    ("vtk-sdk", Path(SLICER_DIR) / "SlicerCore" / "SlicerCore" / "tests" / "packages" / "find_package" / "pyproject.toml"),
+    ("vtk", Path(SLICER_DIR) / "SlicerCore" / "SlicerCoreSDK" / "pyproject.toml"),
+    ("vtk-sdk", Path(SLICER_DIR) / "SlicerCore" / "SlicerCoreSDK" / "pyproject.toml"),
     ("vtk", Path(__file__).parent / "build_requirements.txt"),
     ("vtk-sdk", Path(__file__).parent / "build_requirements.txt"),
 ]

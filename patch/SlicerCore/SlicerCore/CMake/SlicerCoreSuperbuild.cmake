@@ -12,12 +12,14 @@ endif()
 
 set(proj ${SKBUILD_PROJECT_NAME})
 set(SUPERBUILD_TOPLEVEL_PROJECT ${proj})
+set(EXTERNAL_PROJECT_DIR "${CMAKE_SOURCE_DIR}/SuperBuild") # use our own scripts first
+set(EXTERNAL_PROJECT_ADDITIONAL_DIR "${CMAKE_SOURCE_DIR}/../SuperBuild") # then slicer provided scripts if needed
 
 include(ExternalProject)
 include(ExternalProjectDependency)
 include(ExternalProjectGenerateProjectDescription)
 
-# These are magic variables required for Superbuild scripts
+# These are magic variables required for superbuild scripts
 set(EP_GIT_PROTOCOL "https") # some clones fail with git:
 set(Slicer_BUILD_DICOM_SUPPORT "ON") # always build DICOM support
 set(Slicer_USE_TBB "ON") # always use tbb
